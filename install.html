@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#22304A">
+<title>Ghar Khata — App Install Karein</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+  window.__ip=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__ip=e;if(window.__ui)window.__ui();});
+  window.addEventListener('appinstalled',function(){window.__ip=null;if(window.__ui)window.__ui();});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E2; --paper-2:#EFE8D4; --ink:#232220; --ink-soft:#514B40;
+    --indigo:#22304A; --indigo-2:#2D4066; --mustard:#D9A441; --mustard-soft:#EFCB86;
+    --terracotta:#B3452E; --leaf:#4C7A5A; --line:#CFC3A0; --muted:#8A8272;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:'Work Sans',sans-serif; color:var(--paper); min-height:100vh;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(217,164,65,0.16), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(76,122,90,0.16), transparent 42%),
+      var(--indigo);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .wrap{ max-width:520px; margin:0 auto; padding:34px 20px 50px; }
+  .logo{
+    width:84px; height:84px; border-radius:22px; background:var(--mustard); color:var(--indigo);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+    font-family:'Fraunces',serif; font-weight:700; font-size:44px; transform:rotate(-4deg);
+    box-shadow:0 14px 34px rgba(0,0,0,0.35);
+  }
+  h1{ font-family:'Fraunces',serif; font-size:30px; text-align:center; margin-bottom:6px; }
+  .tag{ text-align:center; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; color:var(--mustard-soft); margin-bottom:12px; }
+  .sub{ text-align:center; color:rgba(246,241,226,0.78); font-size:14.5px; line-height:1.55; margin-bottom:26px; }
+
+  .card{ background:var(--paper); color:var(--ink); border-radius:18px; padding:22px 20px; box-shadow:0 18px 44px rgba(0,0,0,0.3); border-top:5px solid var(--mustard); }
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    background:var(--indigo); color:var(--paper); text-decoration:none; border:none; cursor:pointer;
+    font-family:'Work Sans',sans-serif; font-weight:700; font-size:16.5px; padding:16px; border-radius:12px;
+    min-height:54px; transition:.15s transform, .15s background;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn.mustard{ background:var(--mustard); color:var(--indigo); font-size:17.5px; }
+  .btn.ghost{ background:transparent; color:var(--indigo); border:1.5px solid var(--indigo); font-size:14.5px; min-height:46px; margin-top:12px; }
+  .meta{ text-align:center; font-size:12px; color:var(--muted); margin-top:10px; font-family:'JetBrains Mono',monospace; }
+
+  .notice{ border-radius:10px; padding:11px 13px; font-size:13px; line-height:1.5; margin-bottom:16px; display:none; }
+  .notice.warn{ background:#FBE4DD; border:1px solid var(--terracotta); color:var(--terracotta); }
+  .notice.info{ background:#E5EFE7; border:1px solid var(--leaf); color:#2f5a3d; }
+
+  h2{ font-family:'Fraunces',serif; font-size:19px; margin:26px 0 14px; color:var(--paper); }
+  .steps{ list-style:none; counter-reset:s; }
+  .steps li{
+    counter-increment:s; position:relative; padding:14px 14px 14px 58px; margin-bottom:10px;
+    background:rgba(246,241,226,0.07); border:1px solid rgba(246,241,226,0.12); border-radius:12px;
+    font-size:14px; line-height:1.5; color:rgba(246,241,226,0.9);
+  }
+  .steps li::before{
+    content:counter(s); position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    width:32px; height:32px; border-radius:50%; background:var(--mustard); color:var(--indigo);
+    font-family:'JetBrains Mono',monospace; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .steps b{ color:var(--mustard-soft); }
+
+  .feat{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .feat div{ background:rgba(246,241,226,0.07); border:1px solid rgba(246,241,226,0.12); border-radius:12px; padding:12px; font-size:13px; text-align:center; }
+  .feat span{ display:block; font-size:22px; margin-bottom:4px; }
+
+  #qrBox{ display:none; text-align:center; margin-top:22px; }
+  #qrBox .qr{ background:#fff; display:inline-block; padding:12px; border-radius:14px; }
+  #qrBox p{ font-size:12.5px; color:rgba(246,241,226,0.75); margin-top:10px; }
+  footer{ text-align:center; font-size:12px; color:rgba(246,241,226,0.5); margin-top:34px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">घ</div>
+  <h1>Ghar Khata</h1>
+  <div class="tag">PARIVARIK KHARCHA REGISTER</div>
+  <p class="sub">Ghar aur kheti ka poora hisaab — kharcha, aamdani, majdoor, kapas tudai aur udhaar. Browser se seedha install karein — koi file ya compile nahi.</p>
+
+  <div class="card">
+    <div class="notice warn" id="iosNote">iPhone/iPad par Safari me <b>Share ⬆️ → Add to Home Screen</b> chunein.</div>
+    <div class="notice warn" id="inAppNote">Lagta hai aap WhatsApp/Facebook ke andar ke browser me hain. Teen-dot menu se <b>"Open in Chrome"</b> chunein, phir install karein.</div>
+    <div class="notice info" id="doneNote">App pehle se install hai ✓ — home screen / app drawer se kholein.</div>
+    <div class="notice info" id="desktopNote">Ye page apne <b>Android phone</b> par kholein (neeche QR scan karein), tabhi app install hogi.</div>
+
+    <button class="btn mustard" id="dlBtn" onclick="doInstall()">📲 App Install Karein</button>
+    <div class="meta" id="apkMeta">Koi file download nahi · seedha install</div>
+    <a class="btn ghost" href="./">🌐 Browser me Kholein</a>
+  </div>
+
+  <h2>Install kaise karein</h2>
+  <ol class="steps">
+    <li>Ye page <b>Chrome</b> me kholein aur <b>"App Install Karein"</b> dabayein.</li>
+    <li>Popup aaye to <b>Install</b> chunein (kuch phones par <b>Add</b> likha hota hai).</li>
+    <li>Bas! <b>Ghar Khata</b> ka icon app drawer aur home screen me aa jaayega — seedha app ki tarah khulega, browser bar ke bina.</li>
+    <li>Button na dikhe to Chrome ke menu <b>⋮</b> me <b>"Install app"</b> chunein.</li>
+  </ol>
+
+  <h2>App me kya milega</h2>
+  <div class="feat">
+    <div><span>📊</span>Live Dashboard</div>
+    <div><span>🌾</span>Kheti Mazdoor</div>
+    <div><span>💰</span>Udhaar Khata</div>
+    <div><span>⬇️</span>CSV Export</div>
+  </div>
+
+  <div id="qrBox">
+    <div class="qr" id="qrCanvas"></div>
+    <p>Phone ke camera se scan karke ye page phone par kholein</p>
+  </div>
+
+  <footer>Naya version GitHub par aate hi app apne aap update ho jaati hai — dobara install nahi karna padta.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+  var ua=navigator.userAgent||'';
+  var isAndroid=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua), inApp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|; wv\)/i.test(ua);
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var $=function(i){return document.getElementById(i);}, show=function(i,v){var e=$(i); if(e) e.style.display=v?'block':'none';};
+
+  window.__ui=function(){
+    show('doneNote',standalone);
+    show('iosNote',isIOS&&!standalone);
+    show('inAppNote',isAndroid&&inApp&&!standalone);
+    show('desktopNote',!isAndroid&&!isIOS);
+    $('dlBtn').style.display = (standalone||isIOS) ? 'none' : 'flex';
+    $('apkMeta').style.display = (standalone||isIOS) ? 'none' : 'block';
+  };
+  window.doInstall=async function(){
+    var ev=window.__ip;
+    if(!ev){ alert('Chrome ke menu (⋮) me "Install app" chunein.\n\nOption na dikhe to page refresh karke dobara try karein.'); return; }
+    ev.prompt(); try{ await ev.userChoice; }catch(_){} window.__ip=null; window.__ui();
+  };
+  window.__ui();
+  if(!isAndroid&&!isIOS){ try{ $('qrBox').style.display='block'; new QRCode($('qrCanvas'),{text:location.href.split('#')[0],width:168,height:168}); }catch(e){ $('qrBox').style.display='none'; } }
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+})();
+</script>
+</body>
+</html>

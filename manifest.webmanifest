@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Ghar Khata — Kharcha Manager",
+  "short_name": "Ghar Khata",
+  "description": "Ghar aur kheti ka poora hisaab — kharcha, aamdani, majdoor, kapas tudai aur udhaar.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#22304A",
+  "theme_color": "#22304A",
+  "lang": "hi",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
